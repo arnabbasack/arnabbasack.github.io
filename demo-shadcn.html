@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Monochrome Minimal Demo | SkillSetu</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #09090b;
+      --card: #ffffff;
+      --muted: #f4f4f5;
+      --muted-fg: #71717a;
+      --border: #e4e4e7;
+      --primary: #18181b;
+      --primary-fg: #fafafa;
+      --sidebar: #fafafa;
+      --destructive: #ef4444;
+      --radius: 8px;
+      --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body:has(#theme-toggle:checked) {
+      --bg: #09090b;
+      --fg: #fafafa;
+      --card: #09090b;
+      --muted: #27272a;
+      --muted-fg: #a1a1aa;
+      --border: #27272a;
+      --primary: #fafafa;
+      --primary-fg: #18181b;
+      --sidebar: #111113;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--muted); padding: 0.15rem 0.35rem; border-radius: 4px; }
+
+    .topbar {
+      height: 56px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+    }
+    .brand { font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; }
+    .brand-dot { width: 24px; height: 24px; border-radius: 6px; background: var(--primary); color: var(--primary-fg); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; }
+
+    #theme-toggle { display: none; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .theme-btn:hover { background: var(--muted); }
+
+    .layout { display: grid; grid-template-columns: 230px 1fr; min-height: calc(100vh - 56px); }
+    .sidebar {
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .sidebar-label { font-size: 0.72rem; font-weight: 600; color: var(--muted-fg); text-transform: uppercase; letter-spacing: 0.04em; padding: 0.5rem 0.65rem 0.25rem; }
+    .sidebar a {
+      text-decoration: none;
+      color: var(--muted-fg);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+    }
+    .sidebar a.active, .sidebar a:hover { background: var(--muted); color: var(--fg); }
+
+    .main { padding: 1.75rem; max-width: 960px; }
+    .header { margin-bottom: 1.5rem; }
+    .header h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
+    .header p { color: var(--muted-fg); font-size: 0.9rem; margin-top: 0.25rem; }
+
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+    }
+    .kpi-title { font-size: 0.8rem; color: var(--muted-fg); font-weight: 500; }
+    .kpi-val { font-size: 1.5rem; font-weight: 600; margin-top: 0.25rem; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      padding: 0.5rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--fg); }
+    .btn-outline:hover { background: var(--muted); }
+
+    .field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.85rem; }
+    .field label { font-size: 0.82rem; font-weight: 500; }
+    .field input {
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.88rem;
+    }
+    .field input:focus { outline: 2px solid var(--fg); outline-offset: 1px; }
+    .field input.err { border-color: var(--destructive); }
+    .err-msg { color: var(--destructive); font-size: 0.78rem; }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .kpis, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <input type="checkbox" id="theme-toggle" />
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot">S</span>
+      <span>SkillSetu · Monochrome Demo</span>
+    </div>
+    <label for="theme-toggle" class="theme-btn">Toggle Dark Mode</label>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">Workspace</div>
+      <a href="#" class="active">Overview</a>
+      <a href="#">Courses</a>
+      <a href="#">Skill Passport</a>
+      <div class="sidebar-label">Account</div>
+      <a href="login.html">Student Login</a>
+      <a href="../index.html">Back to Main Site</a>
+    </aside>
+
+    <main class="main">
+      <div class="header">
+        <h1>Monochrome Minimal Preview</h1>
+        <p>Pure white / near-black palette, system sans-serif, <code>8px</code> radius, and light-gray sidebar.</p>
+      </div>
+
+      <div class="kpis">
+        <div class="card"><div class="kpi-title">Active Pathways</div><div class="kpi-val">8</div></div>
+        <div class="card"><div class="kpi-title">Languages</div><div class="kpi-val">23</div></div>
+        <div class="card"><div class="kpi-title">Passport Hash</div><div class="kpi-val">SHA-256</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="font-size:1rem;font-weight:600;margin-bottom:.35rem">Micro-Lesson Card</h2>
+          <p style="font-size:.86rem;color:var(--muted-fg);margin-bottom:1rem">5–7 minute offline-first module in Odia, Hindi, and English.</p>
+          <div style="display:flex;gap:.5rem">
+            <button class="btn btn-primary" type="button">Continue</button>
+            <button class="btn btn-outline" type="button">Details</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1rem;font-weight:600;margin-bottom:.75rem">Input & Error State</h2>
+          <div class="field">
+            <label for="demo-id">Student ID</label>
+            <input id="demo-id" type="text" value="STU-2026-01" />
+          </div>
+          <div class="field">
+            <label for="demo-err">Password (Error Example)</label>
+            <input id="demo-err" class="err" type="password" value="1234" />
+            <span class="err-msg">Password must be between 8 and 20 characters.</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

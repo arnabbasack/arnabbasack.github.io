@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Course Details | Graminova AI</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body data-page="course-details">
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <div class="brand-mark">S</div>
+        <div class="brand-text">
+          <strong>SkillSetu · Graminova AI</strong>
+          <span>Course Details</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main">
+        <a href="../index.html" data-nav="home" data-i18n="nav.home">Home</a>
+        <a href="dashboard.html" data-nav="dashboard" data-i18n="nav.dashboard">Dashboard</a>
+        <a href="courses.html" data-nav="courses" data-i18n="nav.courses">Courses</a>
+        <a href="profile.html" data-nav="profile" data-i18n="nav.profile">Profile</a>
+      </nav>
+
+      <div class="nav-actions">
+        <select id="language-select" class="lang-select" aria-label="Language"></select>
+        <button class="btn btn-outline btn-sm" type="button" data-open-lang-picker="true">🌐</button>
+        <button class="btn btn-outline btn-sm" type="button" data-open-security="true">🛡️</button>
+        <button class="btn btn-outline btn-sm" id="sidebar-toggle" type="button">Menu</button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" type="button">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="../index.html" data-nav="home" data-i18n="nav.home">Home</a>
+      <a href="dashboard.html" data-nav="dashboard" data-i18n="nav.dashboard">Dashboard</a>
+      <a href="courses.html" data-nav="courses" data-i18n="nav.courses">Courses</a>
+      <a href="profile.html" data-nav="profile" data-i18n="nav.profile">Profile</a>
+      <button class="btn btn-outline" type="button" data-open-skill-mapper="true">🎯 Skill-Gap Mapper</button>
+      <button class="btn btn-outline" type="button" data-open-lang-picker="true">🌐 <span data-i18n="nav.allLangs">All 23 Languages</span></button>
+      <button class="btn btn-outline" type="button" data-open-security="true">🛡️ <span data-i18n="nav.security">Security</span></button>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-title">Learn</div>
+      <a href="dashboard.html"><span class="sidebar-icon">⌂</span> Overview</a>
+      <a href="courses.html" class="active"><span class="sidebar-icon">▣</span> Course Catalogue</a>
+      <a href="course-details.html?id=c1"><span class="sidebar-icon">▶</span> Continue Course</a>
+      <a href="courses.html#search"><span class="sidebar-icon">⌕</span> Find Skills</a>
+
+      <div class="sidebar-title" style="margin-top:1.2rem">Account & Safety</div>
+      <a href="profile.html"><span class="sidebar-icon">☺</span> My Profile</a>
+      <a href="#security" data-open-security="true"><span class="sidebar-icon">🛡️</span> Security Center</a>
+      <a href="../index.html"><span class="sidebar-icon">←</span> Back to Home</a>
+    </aside>
+
+    <main class="main-content" id="course-details-root">
+      <div class="empty-state">Loading course...</div>
+    </main>
+  </div>
+
+  <script src="../js/security.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

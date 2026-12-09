@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>SkillSetu · Graminova AI | Local-Language Micro-Learning & Skill Passport</title>
+  <meta name="description" content="SkillSetu delivers 5–7 minute offline-first, voice-enabled skill pathways in Odia, Hindi, English, and all 22 Scheduled Indian Languages with a QR Skill Passport." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="home">
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark">S</div>
+        <div class="brand-text">
+          <strong>SkillSetu · Graminova AI</strong>
+          <span data-i18n="brand.tagline">Learning to Livelihood · 23 Indian Languages</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html" data-nav="home" data-i18n="nav.home">Home</a>
+        <a href="pages/dashboard.html" data-nav="dashboard" data-i18n="nav.dashboard">Dashboard</a>
+        <a href="pages/courses.html" data-nav="courses" data-i18n="nav.courses">Courses</a>
+        <a href="pages/profile.html" data-nav="profile" data-i18n="nav.profile">Profile</a>
+      </nav>
+
+      <div class="nav-actions">
+        <select id="language-select" class="lang-select" aria-label="Language"></select>
+        <button class="btn btn-outline btn-sm" type="button" data-open-lang-picker="true" title="Browse all 23 Indian languages">🌐 <span id="active-lang-badge">23</span></button>
+        <button class="btn btn-outline btn-sm" type="button" data-open-security="true" data-i18n="nav.security">🛡️ Security</button>
+        <a class="btn btn-primary btn-sm" href="pages/dashboard.html" data-i18n="nav.dashboard">Dashboard</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" type="button">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="index.html" data-nav="home" data-i18n="nav.home">Home</a>
+      <a href="pages/dashboard.html" data-nav="dashboard" data-i18n="nav.dashboard">Dashboard</a>
+      <a href="pages/courses.html" data-nav="courses" data-i18n="nav.courses">Courses</a>
+      <a href="pages/profile.html" data-nav="profile" data-i18n="nav.profile">Profile</a>
+      <button class="btn btn-outline" type="button" data-open-skill-mapper="true">🎯 Skill-Gap Mapper</button>
+      <button class="btn btn-outline" type="button" data-open-lang-picker="true">🌐 <span data-i18n="nav.allLangs">All 23 Languages</span></button>
+      <button class="btn btn-outline" type="button" data-open-security="true">🛡️ <span data-i18n="nav.security">Security</span></button>
+      <button class="btn btn-outline" type="button" data-toggle-lowdata="true">⚡ Low-Data</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="hero.eyebrow">SkillSetu · Skill India · NEP 2020 · SDG 4 & 8</span>
+          <h1 data-i18n="hero.title">From Local-Language Micro-Learning to Verified Livelihood</h1>
+          <p data-i18n="hero.subtitle">
+            SkillSetu delivers 5–7 minute offline-first lessons in Odia, Hindi, English, and all 22 Scheduled Indian Languages — with a Skill-Gap Mapper, grounded AI tutor, QR Skill Passport, and local job connect.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-open-skill-mapper="true">🎯 Run Skill-Gap Mapper</button>
+            <a class="btn btn-outline" href="pages/dashboard.html" data-i18n="hero.ctaPrimary">Open Student Dashboard</a>
+            <a class="btn btn-secondary" href="pages/courses.html" data-i18n="hero.ctaSecondary">Browse Courses</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>23</strong> <span data-i18n="hero.statLangs">Indian Languages</span></div>
+            <div><strong>5–7 min</strong> <span>Micro-Lessons</span></div>
+            <div><strong>QR + SHA-256</strong> <span>Skill Passport</span></div>
+          </div>
+          <div class="trust-bar">
+            <span class="trust-pill">🗣️ Voice-First & Odia Ready</span>
+            <span class="trust-pill">📶 Offline Sync & WhatsApp/SMS Lite</span>
+            <span class="trust-pill">🛡️ Strict CSP & PBKDF2 Lock</span>
+            <span class="trust-pill">🤝 Local MSME & Mentor Connect</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-visual">
+            <h3>SkillSetu Learning-to-Livelihood Hub</h3>
+            <p>Skill-Gap Mapper · 5–7 min Offline Packs · Grounded AI · QR Skill Passport</p>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat"><strong>22 + EN</strong><span>All Scripts</span></div>
+            <div class="mini-stat"><strong>🔊 Audio</strong><span>Voice Tutor</span></div>
+            <div class="mini-stat"><strong>🪪 QR</strong><span>Skill Passport</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" style="padding-bottom:1.5rem">
+      <div class="container">
+        <div class="lang-showcase">
+          <div class="section-header" style="margin-bottom:.6rem">
+            <div>
+              <h2 data-i18n="home.langBannerTitle">Learn in Every Scheduled Indian Language</h2>
+              <p data-i18n="home.langBannerSub">Built for Odia, Hindi, English, and all 22 Constitution-recognized Indian languages.</p>
+            </div>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" type="button" data-open-lang-picker="true">Search All 23 Languages</button>
+              <button class="btn btn-outline btn-sm" type="button" data-toggle-lowdata="true">⚡ Low-Data</button>
+            </div>
+          </div>
+          <div class="lang-strip" id="home-lang-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>1. Barriers Rural & Semi-Urban Learners Face</h2>
+            <p>Why existing video-heavy, English-first education platforms fail millions of learners.</p>
+          </div>
+        </div>
+        <div class="feature-grid" id="ss-barriers"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="home.featuredTitle">2. Micro-Learning Skill Pathways (5–7 Min)</h2>
+            <p data-i18n="home.featuredSub">Matched to local roles: Electrician & Solar, Data Entry, Tailoring-to-E-Commerce, Python, Cyber Safety & Agri-Tech.</p>
+          </div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" type="button" data-open-skill-mapper="true">🎯 Find My Pathway</button>
+            <a class="btn btn-secondary btn-sm" href="pages/courses.html" data-i18n="home.viewAll">View all 8 pathways</a>
+          </div>
+        </div>
+        <div class="course-grid" id="home-courses"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="panel ai-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h2 style="margin:0" data-i18n="dash.aiTitle">3. Grounded Vernacular AI Tutor</h2>
+            <span class="chip success">Curated RAG · Confidence Fallback to Mentor</span>
+          </div>
+          <p style="color:var(--text-muted);font-size:.94rem;margin-top:.35rem">Answers strictly from verified course modules in your language — and escalates to a human community mentor when confidence is low.</p>
+          <div class="ai-chips">
+            <button type="button" class="ai-chip" data-ai-prompt="How do RCCB and earthing protect electricians?">Electrician Safety</button>
+            <button type="button" class="ai-chip" data-ai-prompt="How to sell tailoring products on WhatsApp Business?">Tailoring-to-E-Commerce</button>
+            <button type="button" class="ai-chip" data-ai-prompt="How do UPI PIN scams work?">UPI & Cyber Safety</button>
+            <button type="button" class="ai-chip" data-ai-prompt="Explain Python variables and loops">Python Coding</button>
+          </div>
+          <form id="ai-demo-form">
+            <textarea id="ai-question" placeholder="Ask any question (e.g., How to read a Soil Health Card? or ask an off-topic question to test Mentor Fallback)"></textarea>
+            <button class="btn btn-primary btn-sm" type="submit" data-i18n="dash.aiBtn">Ask Grounded AI Tutor</button>
+          </form>
+          <div class="ai-reply" id="ai-reply"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container ss-grid-2">
+        <div>
+          <div class="section-header" style="margin-bottom:1rem">
+            <div>
+              <h2>4. Key Innovations</h2>
+              <p>Designed from the ground up for the least-connected learner.</p>
+            </div>
+          </div>
+          <ul class="ss-check-list" id="ss-innovations"></ul>
+        </div>
+        <div>
+          <div class="section-header" style="margin-bottom:1rem">
+            <div>
+              <h2>5. Technology Stack & Offline Sync</h2>
+              <p>Mature, open-source stack viable on low-end Android devices.</p>
+            </div>
+          </div>
+          <div class="info-grid" id="ss-tech" style="grid-template-columns:1fr"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>6. Expected Impact & Policy Alignment</h2>
+            <p>Aligned with Skill India, NEP 2020 (vocational & multilingual education), UN SDG 4 (Quality Education) & SDG 8 (Decent Work).</p>
+          </div>
+        </div>
+        <div class="ss-table-wrap">
+          <table class="ss-table">
+            <thead>
+              <tr><th>Stakeholder</th><th>Measurable Impact</th></tr>
+            </thead>
+            <tbody id="ss-impact-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>7. Feasibility, Risks & Mitigation</h2>
+            <p>Technical, operational, and financial safeguards for real-world district pilots.</p>
+          </div>
+        </div>
+        <div class="ss-table-wrap">
+          <table class="ss-table">
+            <thead>
+              <tr><th>Risk</th><th>Mitigation Strategy</th></tr>
+            </thead>
+            <tbody id="ss-risk-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>8. Implementation Roadmap</h2>
+            <p>From Hackathon Prototype to District Pilot and State-Wide Scale.</p>
+          </div>
+        </div>
+        <div class="stats-grid" id="ss-roadmap"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2 data-i18n="home.ctaTitle">Turn learning into a trusted local livelihood</h2>
+            <p data-i18n="home.ctaSub">Run the Skill-Gap Mapper, try offline micro-lessons, and inspect your QR Skill Passport.</p>
+          </div>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <button class="btn btn-outline" type="button" data-open-skill-mapper="true">🎯 Skill-Gap Mapper</button>
+            <button class="btn btn-outline" type="button" data-open-security="true">🛡️ Security Center</button>
+            <a class="btn btn-secondary" href="pages/dashboard.html" data-i18n="home.ctaBtn">Go to Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div><strong>SkillSetu · Graminova AI</strong> · Learning to Livelihood</div>
+      <div>Skill India · NEP 2020 · SDG 4 & 8 · 23 Indian Languages · PBKDF2 & SHA-256 Secured</div>
+    </div>
+  </footer>
+
+  <script src="js/security.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
